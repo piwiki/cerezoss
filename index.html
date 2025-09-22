@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mi Cerezo Nocturno</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #070a1a;
+            --bg-medium: #151e3d;
+            --petal-color1: #ffb6c1; /* Light Pink */
+            --petal-color2: #ffe4e1; /* Misty Rose */
+            --accent-color: #ff69b4; /* Hot Pink */
+            --text-color: #e0e0e0;
+            --poem-bg: rgba(255, 255, 255, 0.08);
+            --poem-border: rgba(255, 255, 255, 0.15);
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            color: var(--text-color);
+        }
+
+        body {
+            background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-medium) 100%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            position: relative;
+        }
+
+        .stars-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle 4s infinite ease-in-out forwards;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .moon {
+            position: absolute;
+            top: 10%;
+            left: 15%;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle at 30% 30%, #fff, #fdd 70%, #fefefe 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+            filter: blur(1px);
+            opacity: 0.9;
+        }
+
+        .tree-stage {
+            position: absolute;
+            bottom: 0;
+            left: 20%;
+            width: 300px;
+            height: 450px;
+            max-width: 60vw;
+            max-height: 80vh;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .tree-svg {
+            width: 100%;
+            height: 100%;
+            transform-origin: bottom center;
+            animation: sway 15s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0% { transform: rotate(-0.5deg); }
+            50% { transform: rotate(0.5deg); }
+            100% { transform: rotate(-0.5deg); }
+        }
+
+        .petal {
+            position: absolute;
+            background: linear-gradient(to bottom right, var(--petal-color1), var(--petal-color2));
+            width: 15px;
+            height: 20px;
+            border-radius: 50% 50% 40% 40% / 70% 70% 30% 30%;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 10;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+            transform-origin: center center;
+            will-change: transform, top, left, opacity;
+        }
+
+        .poem-container {
+            position: absolute;
+            right: 8%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 380px;
+            max-width: 90%;
+            padding: 30px;
+            background: var(--poem-bg);
+            border-radius: 15px;
+            backdrop-filter: blur(8px) saturate(180%);
+            border: 1px solid var(--poem-border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            text-align: left;
+            z-index: 5;
+        }
+
+        .poem-container h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5em;
+            color: var(--accent-color);
+            margin-top: 0;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .poem-container p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 0;
+            color: var(--text-color);
+        }
+
+        /* Responsive para móviles */
+        @media (max-width: 768px) {
+            .moon {
+                left: 5%;
+                top: 5%;
+                width: 70px;
+                height: 70px;
+            }
+            .tree-stage {
+                left: 50%;
+                transform: translateX(-50%);
+                width: 300px;
+                height: 450px;
+            }
+            .poem-container {
+                position: relative;
+                top: auto;
+                right: auto;
+                transform: none;
+                margin-top: 20px;
+                margin-bottom: 20px;
+                width: 85%;
+                text-align: center;
+                box-sizing: border-box;
+            }
+            body {
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars-container" id="stars-container"></div>
+    <div class="moon"></div>
+
+    <div class="tree-stage">
+        <svg class="tree-svg" viewBox="0 0 400 900" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="barkGradient" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#3b2b24"/>
+                    <stop offset="100%" stop-color="#1e120e"/>
+                </linearGradient>
+            </defs>
+            <g transform="translate(200,800)">
+                <path d="M-30 0 C -34 -80 -18 -200 0 -260 C 20 -200 36 -80 30 0 Z" fill="url(#barkGradient)"/>
+                <path d="M-10 -200 C -40 -300 -80 -450 -120 -550" stroke="url(#barkGradient)" stroke-width="12" fill="none" stroke-linecap="round"/>
+                <path d="M10 -200 C 40 -300 80 -450 120 -550" stroke="url(#barkGradient)" stroke-width="12" fill="none" stroke-linecap="round"/>
+                <path d="M-120 -550 C -140 -600 -160 -680 -150 -750" stroke="url(#barkGradient)" stroke-width="8" fill="none" stroke-linecap="round"/>
+                <path d="M120 -550 C 140 -600 160 -680 150 -750" stroke="url(#barkGradient)" stroke-width="8" fill="none" stroke-linecap="round"/>
+
+                <g class="canopy">
+                    <circle cx="-160" cy="-680" r="40" fill="var(--petal-color1)" opacity="0.9"/>
+                    <circle cx="-120" cy="-640" r="45" fill="var(--petal-color2)" opacity="0.95"/>
+                    <circle cx="-80" cy="-710" r="43" fill="var(--petal-color1)" opacity="0.85"/>
+                    <circle cx="-20" cy="-750" r="47" fill="var(--petal-color2)" opacity="0.98"/>
+                    <circle cx="40" cy="-780" r="50" fill="var(--petal-color1)" opacity="0.9"/>
+                    <circle cx="80" cy="-760" r="40" fill="var(--petal-color2)" opacity="0.95"/>
+                    <circle cx="120" cy="-700" r="45" fill="var(--petal-color1)" opacity="0.9"/>
+                    <circle cx="160" cy="-650" r="43" fill="var(--petal-color2)" opacity="0.92"/>
+                    <circle cx="10" cy="-620" r="43" fill="var(--petal-color1)" opacity="0.9"/>
+                    <circle cx="-90" cy="-600" r="37" fill="var(--petal-color2)" opacity="0.95"/>
+                    <circle cx="90" cy="-600" r="37" fill="var(--petal-color1)" opacity="0.9"/>
+                    <circle cx="-40" cy="-580" r="35" fill="var(--petal-color2)" opacity="0.85"/>
+                    <circle cx="40" cy="-580" r="35" fill="var(--petal-color1)" opacity="0.85"/>
+
+                    <circle cx="-180" cy="-650" r="34" fill="var(--petal-color1)" opacity="0.7"/>
+                    <circle cx="-100" cy="-780" r="37" fill="var(--petal-color2)" opacity="0.75"/>
+                    <circle cx="-50" cy="-600" r="33" fill="var(--petal-color1)" opacity="0.6"/>
+                    <circle cx="10" cy="-680" r="36" fill="var(--petal-color2)" opacity="0.7"/>
+                    <circle cx="70" cy="-730" r="44" fill="var(--petal-color1)" opacity="0.65"/>
+                    <circle cx="150" cy="-620" r="45" fill="var(--petal-color2)" opacity="0.7"/>
+                    <circle cx="180" cy="-700" r="37" fill="var(--petal-color1)" opacity="0.8"/>
+                    <circle cx="-140" cy="-750" r="44" fill="var(--petal-color2)" opacity="0.6"/>
+                    <circle cx="-60" cy="-550" r="36" fill="var(--petal-color1)" opacity="0.7"/>
+                    <circle cx="20" cy="-800" r="45" fill="var(--petal-color2)" opacity="0.7"/>
+                    <circle cx="90" cy="-820" r="37" fill="var(--petal-color1)" opacity="0.8"/>
+                    <circle cx="-10" cy="-640" r="44" fill="var(--petal-color2)" opacity="0.65"/>
+                    <circle cx="-110" cy="-580" r="43" fill="var(--petal-color1)" opacity="0.7"/>
+                    <circle cx="110" cy="-580" r="33" fill="var(--petal-color2)" opacity="0.7"/>
+                    <circle cx="-150" cy="-580" r="45" fill="var(--petal-color1)" opacity="0.75"/>
+                    <circle cx="150" cy="-580" r="35" fill="var(--petal-color2)" opacity="0.75"/>
+                    <circle cx="-80" cy="-500" r="44" fill="var(--petal-color1)" opacity="0.6"/>
+                    <circle cx="80" cy="-500" r="34" fill="var(--petal-color2)" opacity="0.6"/>
+                    <circle cx="-30" cy="-480" r="46" fill="var(--petal-color1)" opacity="0.7"/>
+                    <circle cx="30" cy="-480" r="36" fill="var(--petal-color2)" opacity="0.7"/>
+                    <circle cx="-100" cy="-450" r="43" fill="var(--petal-color1)" opacity="0.65"/>
+                    <circle cx="100" cy="-450" r="33" fill="var(--petal-color2)" opacity="0.65"/>
+                    <circle cx="-50" cy="-420" r="45" fill="var(--petal-color1)" opacity="0.7"/>
+                    <circle cx="50" cy="-420" r="35" fill="var(--petal-color2)" opacity="0.7"/>
+                    <circle cx="-10" cy="-400" r="44" fill="var(--petal-color1)" opacity="0.75"/>
+                    <circle cx="10" cy="-400" r="34" fill="var(--petal-color2)" opacity="0.75"/>
+                    <circle cx="-130" cy="-480" r="45" fill="var(--petal-color1)" opacity="0.8"/>
+                    <circle cx="130" cy="-480" r="35" fill="var(--petal-color2)" opacity="0.8"/>
+                    <circle cx="-20" cy="-450" r="47" fill="var(--petal-color1)" opacity="0.9"/>
+                    <circle cx="20" cy="-450" r="37" fill="var(--petal-color2)" opacity="0.9"/>
+
+                    <circle cx="-190" cy="-580" r="18" fill="var(--petal-color1)" opacity="0.8"/>
+                    <circle cx="190" cy="-580" r="18" fill="var(--petal-color2)" opacity="0.8"/>
+                    <circle cx="-150" cy="-780" r="15" fill="var(--petal-color1)" opacity="0.7"/>
+                    <circle cx="150" cy="-780" r="15" fill="var(--petal-color2)" opacity="0.7"/>
+                    <circle cx="-200" cy="-600" r="16" fill="var(--petal-color1)" opacity="0.75"/>
+                    <circle cx="200" cy="-600" r="16" fill="var(--petal-color2)" opacity="0.75"/>
+                    <circle cx="0" cy="-850" r="19" fill="var(--petal-color1)" opacity="0.9"/>
+                    <circle cx="-80" cy="-820" r="14" fill="var(--petal-color2)" opacity="0.8"/>
+                    <circle cx="80" cy="-820" r="14" fill="var(--petal-color1)" opacity="0.8"/>
+                    <circle cx="-10" cy="-700" r="16" fill="var(--petal-color2)" opacity="0.7"/>
+                </g>
+            </g>
+        </svg>
+    </div>
+
+    <div class="poem-container">
+        <h2>Para ti</h2>
+        <p>
+            Cuando la noche besa al viento,<br>
+            y las estrellas guardan silencio,<br>
+            bajo este árbol te susurro<br>
+            que mi corazón te nombra siempre.<br><br>
+
+            Hoja que cae, beso que vuela;<br>
+            en cada pétalo, mi promesa: volver a tu orilla.<br>
+            Ven, toma mi mano —la luna nos guía—<br>
+            y que el tiempo se quede aquí, contigo.
+        </p>
+    </div>
+
+    <script>
+        // Generar estrellas
+        (function(){
+            const starsContainer = document.getElementById('stars-container');
+            const numStars = 40;
+            for(let i = 0; i < numStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 80}vh`;
+                star.style.width = `${1 + Math.random() * 2}px`;
+                star.style.height = star.style.width;
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                starsContainer.appendChild(star);
+            }
+        })();
+
+        // Generar y animar pétalos
+        (function(){
+            const maxPetals = 15;
+            const createPetal = () => {
+                const p = document.createElement('div');
+                p.className = 'petal';
+                const startX = Math.random() * 100;
+                const size = 10 + Math.random() * 10;
+                p.style.width = `${size}px`;
+                p.style.height = `${size * 1.3}px`;
+                p.style.left = `${startX}vw`;
+                p.style.top = `-5vh`;
+
+                document.body.appendChild(p);
+
+                const duration = 12000 + Math.random() * 8000;
+                const start = performance.now();
+                const amplitude = 10 + Math.random() * 20;
+                const rotateSpeed = (Math.random() * 90) * (Math.random() > 0.5 ? 1 : -1);
+                const rotationStart = Math.random() * 360;
+
+                function tick(now) {
+                    const t = (now - start) / duration;
+                    if (t > 1) {
+                        p.remove();
+                        return;
+                    }
+                    const eased = t;
+                    const top = -5 + eased * 110;
+                    const x = startX + Math.sin(eased * Math.PI * 2 * 0.4) * (amplitude / 10);
+                    
+                    p.style.top = `${top}vh`;
+                    p.style.left = `${x}vw`;
+                    p.style.transform = `rotate(${rotationStart + rotateSpeed * eased}deg) scale(${0.9 + 0.05 * Math.sin(eased * 6)})`;
+                    p.style.opacity = `${Math.min(1, eased * 2)}`;
+
+                    requestAnimationFrame(tick);
+                }
+                requestAnimationFrame(tick);
+            };
+
+            setInterval(() => {
+                const currentPetals = document.querySelectorAll('.petal').length;
+                if (currentPetals < maxPetals) {
+                    createPetal();
+                }
+            }, 2000);
+        })();
+    </script>
+</body>
+</html>
